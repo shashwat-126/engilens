@@ -79,6 +79,14 @@ export async function hybridSearch(
   candidates.sort((a, b) => (0.65 * b.vectorScore + 0.35 * b.keywordScoreNormalized) - (0.65 * a.vectorScore + 0.35 * a.keywordScoreNormalized));
   const pool_ = candidates.slice(0, candidatePoolSize);
 
+    const mode = process.env.RETRIEVAL_MODE ?? "full";
+  const asResult = (c: (typeof candidates)[number], i: number) => ({
+    id: c.id, content: c.content, filePath: c.filePath,
+    startLine: c.startLine, endLine: c.endLine, score: 1 / (i + 1),
+  });
+  if (mode === "vector") return [...candidates].sort((a, b) => b.vectorScore - a.vectorScore).slice(0, k).map(asResult);
+  if (mode === "norerank") return pool_.slice(0, k).map(asResult);
+  
   const reranked = rerank(query, pool_, k);
 
   return reranked.map((c) => ({

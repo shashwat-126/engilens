@@ -1,18 +1,24 @@
 [
-  {
-    "question": "Where is JWT authentication implemented?",
-    "expected_sources": ["src/auth/jwt.service.ts", "src/middleware/auth.ts"]
-  },
-  {
-    "question": "How are access tokens generated?",
-    "expected_sources": ["src/auth/jwt.service.ts"]
-  },
-  {
-    "question": "What does the payment service use Redis for?",
-    "expected_sources": ["docs/architecture.md"]
-  },
-  {
-    "question": "What happens if a request has no authorization header?",
-    "expected_sources": ["src/middleware/auth.ts"]
-  }
+ {"question":"How does login rate limiting work?","expected_sources":["src/rateLimit.ts"]},
+ {"question":"How are chat answers cached in Redis and what is the TTL?","expected_sources":["src/cache.ts"]},
+ {"question":"How are passwords hashed and JWT tokens signed?","expected_sources":["src/auth.ts"]},
+ {"question":"Where is the role-based access control middleware?","expected_sources":["src/rbac.ts"]},
+ {"question":"How is code split into chunks at function boundaries?","expected_sources":["src/chunking.ts"]},
+ {"question":"How does BM25 reranking score candidates?","expected_sources":["src/reranker.ts"]},
+ {"question":"How are import and require statements extracted for the dependency graph?","expected_sources":["src/dependencyGraph.ts"]},
+ {"question":"How does the app fetch a GitHub repository file tree?","expected_sources":["src/github.ts"]},
+ {"question":"How is the BullMQ ingestion queue and worker configured?","expected_sources":["src/queue.ts"]},
+ {"question":"How does the LLM provider fall back to the mock provider?","expected_sources":["src/llm.ts"]},
+ {"question":"How are citations checked for faithfulness?","expected_sources":["src/citations.ts"]},
+ {"question":"How is repository ingestion job progress tracked?","expected_sources":["src/repoJobs.ts"]},
+ {"question":"Where is hybrid search combining vector and full-text results?","expected_sources":["src/retrieval.ts"]},
+ {"question":"How are text embeddings generated?","expected_sources":["src/embeddings.ts"]},
+ {"question":"What database tables and indexes are created at startup?","expected_sources":["src/db.ts"]},
+ {"question":"How are async Express errors prevented from crashing the process?","expected_sources":["src/asyncHandler.ts"]},
+ {"question":"What does the standalone worker process do?","expected_sources":["src/worker.ts"]},
+ {"question":"How does the chat endpoint answer a question?","expected_sources":["src/routes/chat.ts"]},
+ {"question":"How is an uploaded document turned into stored chunks?","expected_sources":["src/ingestion.ts"]},
+ {"question":"How do I create an organization and add members?","expected_sources":["src/routes/orgs.ts"]},
+ {"question":"How is the Redis connection created?","expected_sources":["src/redis.ts"]},
+ {"question":"How is the server started and the schema initialized?","expected_sources":["src/server.ts"]}
 ]
